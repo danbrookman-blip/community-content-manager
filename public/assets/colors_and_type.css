@@ -1,0 +1,178 @@
+/* =========================================================================
+   Airship Design System — Colors & Type
+   Sources: AirshipAI Brand Guidelines PDF + toggle-components-library SCSS
+   ========================================================================= */
+
+/* ---------- Webfonts ---------- */
+/* Brand display: Montserrat (per Airship AI Brand Guidelines)
+   Product UI: Lato (per toggle-components-library global config)
+   ProximaNova-Regular.otf is preserved in /fonts as a legacy product face. */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Lato:wght@300;400;700;900&display=swap");
+
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("./fonts/ProximaNova-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- BRAND PALETTE (AirshipAI Brand Guidelines) ----------
+     Core: pink → purple → deep purple gradient is the brand signature. */
+  --airship-pink:        #ec00ff;   /* core 1 — vivid magenta */
+  --airship-purple:      #8d00d4;   /* core 2 — primary purple */
+  --airship-purple-deep: #34004d;   /* core 3 — deep purple (text on light) */
+
+  /* Optional shades — softer / printable variants */
+  --airship-pink-soft:   #ea54ef;
+  --airship-magenta:     #a00498;
+
+  /* Brand gradient (use for hero buttons, logos, accents — sparingly) */
+  --airship-gradient:        linear-gradient(112deg, #BD38DF 0%, #5F1C70 100%);
+  --airship-gradient-bright: linear-gradient(135deg, #ec00ff 0%, #8d00d4 60%, #34004d 100%);
+
+  /* ---------- PRODUCT (Toggle) PALETTE — toggle-components-library ----------
+     The legacy in-app palette. Cool blue + slate. Preserve for product UI. */
+  --toggle-blue:           #3180FF;
+  --toggle-light-blue:     #38ABFF;
+  --toggle-dark-blue:      #354B64;   /* primary text / heading colour in app */
+  --toggle-black:          #202C38;
+  --toggle-success-green:  #71BE37;
+  --toggle-error-red:      #ED7B7C;
+  --toggle-warning-amber:  #E6A831;
+  --toggle-inactive-grey:  #B3CBE0;
+  --toggle-placeholder:    #abb7c5;
+
+  /* Neutrals */
+  --toggle-white:          #FFFFFF;
+  --toggle-off-white:      #FAFBFB;
+  --toggle-light-grey:     #F4F6F7;   /* "dark-grey" in source, but actually pale */
+  --toggle-divider:        #E9EDF2;
+  --toggle-border-soft:    #BDD2F6;
+
+  /* ---------- SEMANTIC ALIASES ---------- */
+  --bg:           var(--toggle-white);
+  --bg-subtle:    var(--toggle-off-white);
+  --bg-muted:     var(--toggle-light-grey);
+  --surface:      var(--toggle-white);
+  --surface-alt:  var(--toggle-off-white);
+
+  --fg:           var(--toggle-dark-blue);   /* body */
+  --fg-strong:    var(--toggle-black);       /* emphasis */
+  --fg-muted:     #6D90B4;                   /* secondary text */
+  --fg-subtle:    var(--toggle-placeholder); /* tertiary / placeholders */
+  --fg-inverse:   var(--toggle-white);
+
+  --border:        #E4EDF2;
+  --border-strong: #BDD2F6;
+
+  --primary:        var(--toggle-blue);
+  --primary-hover:  #1571dd;
+  --accent:         var(--airship-purple);
+  --success:        var(--toggle-success-green);
+  --warning:        var(--toggle-warning-amber);
+  --danger:         var(--toggle-error-red);
+  --info:           var(--toggle-light-blue);
+
+  /* ---------- TYPE ---------- */
+  /* Brand / marketing: Montserrat (per brand PDF).
+     Product UI: Lato (per toggle SCSS). */
+  --font-brand:   "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-ui:      "Lato", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Product type scale (toggle-components-library) */
+  --fs-xs:    0.7rem;   /* 11.2px — small / helper / table cell */
+  --fs-sm:    0.8rem;   /* 12.8px — captions */
+  --fs-base:  1rem;     /* 16px   — body */
+  --fs-lg:    1.2rem;   /* 19.2px — large input / lead */
+  --fs-xl:    1.4rem;   /* 22.4px — section header */
+  --fs-2xl:   1.5rem;   /* 24px   — metric label */
+  --fs-3xl:   2.2rem;   /* 35.2px — card header */
+  --fs-4xl:   2.75rem;  /* 44px   — metric value (275%) */
+
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-black:    900;
+
+  --lh-tight: 1.2;
+  --lh-base:  1.4;
+  --lh-loose: 1.6;
+
+  /* ---------- RADII ---------- */
+  --radius-xs: 3px;     /* badges */
+  --radius-sm: 5px;     /* small inputs */
+  --radius:   9px;      /* default — input containers, cards, modals */
+  --radius-lg: 18px;    /* feature cards (rewards, email, comment) */
+  --radius-pill: 50px;  /* metric buttons */
+  --radius-full: 9999px;
+
+  /* ---------- SPACING (rem-based, matches SCSS rhythm) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.8rem;
+  --space-4: 1rem;
+  --space-5: 1.2rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-9: 3rem;
+
+  /* ---------- SHADOWS ---------- */
+  --shadow-sm: 0 1px 2px rgba(53,75,100,0.06);
+  --shadow:    0 2px 8px rgba(0,0,0,0.10);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.33);                 /* search dropdowns, modals (per source) */
+  --shadow-lg: 0 10px 30px -10px rgba(44,193,255,0.40);    /* login button hover lift */
+  --shadow-airship: 0 10px 30px -10px rgba(190,58,223,0.50);
+
+  /* ---------- BREAKPOINTS (per toggle SCSS) ---------- */
+  --bp-xs: 320px;
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 992px;
+  --bp-xl: 1200px;
+
+  /* ---------- MOTION ---------- */
+  --ease-in:   ease-in;
+  --ease-out:  cubic-bezier(0, 1, 0.5, 1);
+  --dur-fast:  0.2s;
+  --dur:       0.3s;
+  --dur-slow:  0.4s;
+}
+
+/* ---------- SEMANTIC TYPE STYLES ---------- */
+/* Brand / marketing pages — Montserrat */
+.brand-display {
+  font-family: var(--font-brand);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.01em;
+  line-height: var(--lh-tight);
+}
+.brand-h1 { font-family: var(--font-brand); font-weight: 800; font-size: 3.5rem; line-height: 1.05; letter-spacing: -0.02em; color: var(--airship-purple-deep); }
+.brand-h2 { font-family: var(--font-brand); font-weight: 700; font-size: 2.25rem; line-height: 1.15; color: var(--airship-purple-deep); }
+.brand-sub { font-family: var(--font-brand); font-weight: 600; font-size: 1.25rem; line-height: 1.3; color: var(--airship-purple); }
+
+/* Product UI — Lato (matches toggle-global-font-config) */
+body, .ui {
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.h1, h1.ui { font-family: var(--font-ui); font-weight: 700; font-size: var(--fs-3xl); color: var(--fg); }
+.h2, h2.ui { font-family: var(--font-ui); font-weight: 700; font-size: var(--fs-xl); color: var(--fg); }
+.h3, h3.ui { font-family: var(--font-ui); font-weight: 700; font-size: var(--fs-lg); color: var(--fg); }
+.body      { font-family: var(--font-ui); font-weight: 400; font-size: var(--fs-base); }
+.body-bold { font-family: var(--font-ui); font-weight: 700; font-size: var(--fs-base); }
+.helper    { font-family: var(--font-ui); font-weight: 400; font-size: var(--fs-xs); color: var(--fg); }
+.label     { font-family: var(--font-ui); font-weight: 400; font-size: var(--fs-base); color: var(--fg); }
+.caption   { font-family: var(--font-ui); font-size: 12px; color: var(--fg-muted); }
+
+.metric-label { font-family: var(--font-ui); font-size: var(--fs-lg); font-weight: 800; color: #477EF6; }
+.metric-value { font-family: var(--font-ui); font-size: var(--fs-4xl); font-weight: 800; color: var(--fg); }
