@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Community Content Manager — Build Specification</title>
+<meta name="description" content="Build specification for the Community Content Manager platform." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary: #3180FF; --fg: #354B64; --fg-muted: #6D90B4; --border: #E4EDF2;
+    --bg-muted: #F4F6F7; --airship-purple: #8d00d4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg-muted); color: var(--fg);
+    font-family: "Lato", "Helvetica Neue", Arial, sans-serif; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    background: #fff; border-bottom: 1px solid var(--border);
+    padding: 0.9rem 1.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .topbar b { font-weight: 900; }
+  .topbar .spacer { flex: 1; }
+  .topbar a {
+    color: var(--primary); text-decoration: none; font-weight: 700; font-size: 0.9rem;
+    border: 1.5px solid var(--border); border-radius: 50px; padding: 0.35rem 0.9rem;
+  }
+  .topbar a:hover { border-color: var(--primary); }
+  main {
+    max-width: 880px; margin: 1.5rem auto 4rem; background: #fff;
+    border: 1px solid var(--border); border-radius: 14px; padding: 2.5rem 3rem;
+  }
+  h1, h2, h3 { font-family: "Lato", sans-serif; color: #202C38; line-height: 1.25; }
+  h1 { font-size: 2rem; font-weight: 900; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.35rem; font-weight: 800; margin: 2.2rem 0 0.8rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.05rem; font-weight: 800; margin: 1.4rem 0 0.5rem; }
+  p, li { font-size: 0.96rem; }
+  a { color: var(--primary); }
+  code { background: var(--bg-muted); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.86em; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  pre { background: #1f2733; color: #e6edf3; padding: 1rem 1.2rem; border-radius: 10px; overflow: auto; font-size: 0.85rem; }
+  pre code { background: none; padding: 0; color: inherit; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+  th { background: var(--bg-muted); font-weight: 800; }
+  blockquote { margin: 1rem 0; padding: 0.6rem 1rem; border-left: 4px solid var(--airship-purple); background: #FBF7FF; color: #34004d; border-radius: 0 8px 8px 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+  input[type=checkbox] { margin-right: 0.4rem; }
+  .loading, .error { color: var(--fg-muted); padding: 2rem 0; }
+  .error a { font-weight: 700; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <b>Community Content Manager</b> — Build Specification
+    <span class="spacer"></span>
+    <a href="./">Live demo</a>
+    <a href="https://github.com/danbrookman-blip/community-content-manager" target="_blank" rel="noopener">Repo</a>
+  </header>
+  <main id="doc"><p class="loading">Loading specification…</p></main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script>
+    // Pull the canonical spec from the repo (raw.githubusercontent sends CORS *),
+    // falling back to a same-origin copy so the page works even if GitHub is unreachable.
+    var RAW = "https://raw.githubusercontent.com/danbrookman-blip/community-content-manager/main/SPECIFICATION.md";
+    var LOCAL = "./SPECIFICATION.md";
+    function render(md) {
+      marked.setOptions({ gfm: true, breaks: false });
+      document.getElementById("doc").innerHTML = marked.parse(md);
+      document.title = (document.querySelector("#doc h1") || {}).textContent || document.title;
+    }
+    function load(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+    load(RAW).then(render).catch(function () {
+      load(LOCAL).then(render).catch(function () {
+        document.getElementById("doc").innerHTML =
+          '<p class="error">Couldn\'t load the spec. Read it on ' +
+          '<a href="https://github.com/danbrookman-blip/community-content-manager/blob/main/SPECIFICATION.md" target="_blank" rel="noopener">GitHub</a>.</p>';
+      });
+    });
+  </script>
+</body>
+</html>
